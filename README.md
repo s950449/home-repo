@@ -183,8 +183,8 @@ upstream licenses.
 ## References
 
 - [Home Repo Pattern](https://www.aihero.dev/the-home-repo-pattern)
-- [skills 1.9.0 commands](https://github.com/vercel-labs/skills/blob/v1.9.0/docs/commands.md)
-- [skills 1.9.0 lock semantics](https://github.com/vercel-labs/skills/blob/v1.9.0/README.md#lock-file-content-hash)
+- [skills 1.10.1 commands](https://github.com/vercel-labs/skills/blob/v1.10.1/docs/commands.md)
+- [skills 1.10.1 lock semantics](https://github.com/vercel-labs/skills/blob/v1.10.1/README.md#lock-file-content-hash)
 - [Codex skills](https://developers.openai.com/codex/build-skills)
 - [OpenCode skills](https://opencode.ai/docs/skills)
 - [pi skills](https://pi.dev/docs/latest/skills)

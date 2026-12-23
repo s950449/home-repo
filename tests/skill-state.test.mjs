@@ -42,7 +42,7 @@ async function fixture(t) {
   return { root, directory, canonical, pack: await loadPack("demo", { root }) };
 }
 
-test("matches the published skills@1.9.0 hash vectors", async (t) => {
+test("matches the published skills@1.10.1 hash vectors", async (t) => {
   const directory = await temporary(t);
   assert.equal(await skillHash(directory), "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
   await writeFile(path.join(directory, "SKILL.md"), "# hi\n");
