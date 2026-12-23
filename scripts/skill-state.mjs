@@ -27,7 +27,7 @@ export async function exists(filename) {
   }
 }
 
-// Implements the skills@1.9.0 v2 content-hash specification for regular bundles.
+// Implements the skills@1.10.1 v2 content-hash specification for regular bundles.
 // Reject internal symlinks rather than following unexpected filesystem targets.
 export async function skillHash(directory) {
   const files = [];

@@ -1,41 +1,41 @@
 {
-  "version": 2,
   "skills": {
     "caveman": {
-      "source": "mattpocock/skills",
-      "ref": "b8be62ffacb0118fa3eaa29a0923c87c8c11985c",
       "commit": "b8be62ffacb0118fa3eaa29a0923c87c8c11985c",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/caveman/SKILL.md",
       "computedHash": "24801f1e2f064bf0c54f63adb2aba44bef0b9be80b95c79582c33f4b1dbf4157",
+      "ref": "b8be62ffacb0118fa3eaa29a0923c87c8c11985c",
+      "skillPath": "skills/productivity/caveman/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
       "via": "."
     },
     "grill-me": {
-      "source": "mattpocock/skills",
-      "ref": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
       "commit": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
       "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "ref": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
       "via": "."
     },
     "handoff": {
-      "source": "mattpocock/skills",
-      "ref": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
       "commit": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/handoff/SKILL.md",
       "computedHash": "f60a2c3688379b7a306b3a7b8dd4120eab39da44c74fa2cb62d6424935f04aa7",
+      "ref": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
+      "skillPath": "skills/productivity/handoff/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
       "via": "."
     },
     "write-a-skill": {
-      "source": "mattpocock/skills",
-      "ref": "b8be62ffacb0118fa3eaa29a0923c87c8c11985c",
       "commit": "b8be62ffacb0118fa3eaa29a0923c87c8c11985c",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/write-a-skill/SKILL.md",
       "computedHash": "44d9a92c43c083a2f05b2c407f2217226fe1252aae82292c0e1b72150a6dccff",
+      "ref": "b8be62ffacb0118fa3eaa29a0923c87c8c11985c",
+      "skillPath": "skills/productivity/write-a-skill/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
       "via": "."
     }
-  }
+  },
+  "version": 2
 }

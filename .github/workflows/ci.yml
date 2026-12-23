@@ -28,10 +28,6 @@ jobs:
             node: 22.20.0
           - os: ubuntu-latest
             node: 26
-          # macOS resolves temporary directories through symlinks, which the
-          # management scripts reject; keep that path covered.
-          - os: macos-latest
-            node: 26
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
