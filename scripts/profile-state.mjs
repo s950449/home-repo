@@ -30,6 +30,23 @@ export async function personalSkill(id, { root = ROOT } = {}) {
   return { id, kind: "personal", source, origin: `personal:${id}` };
 }
 
+// A pack entry is either a pack ID (every skill) or {"name", "skills"} (a subset).
+function packSelections(value, label) {
+  assert(Array.isArray(value), `${label} must be an array`);
+  const subsets = new Map();
+  const names = value.map((entry) => {
+    if (typeof entry === "string") return entry;
+    assert(entry && typeof entry === "object" && !Array.isArray(entry), `Invalid entry in ${label}`);
+    assert.deepEqual(Object.keys(entry).sort(), ["name", "skills"],
+      `Pack selections need exactly "name" and "skills" in ${label}`);
+    const skills = ids(entry.skills, `${label}.${entry.name}.skills`);
+    assert(skills.length, `Select at least one skill or omit the pack: ${label}.${entry.name}`);
+    subsets.set(entry.name, new Set(skills));
+    return entry.name;
+  });
+  return { packs: ids(names, label), subsets };
+}
+
 // Profiles are Home Repo data, not native harness configuration or permissions.
 export async function resolveProfile(name, { root = ROOT, requireInstalled = false } = {}) {
   assert(typeof name === "string" && ID.test(name), `Invalid profile ID: ${name}`);
@@ -40,6 +57,7 @@ export async function resolveProfile(name, { root = ROOT, requireInstalled = fal
   assert(typeof profile.description === "string" && profile.description.trim(),
     `Profile description is required: ${name}`);
   let packs;
+  let subsets = new Map();
   let personal;
   if (profile.schema_version === 1) {
     ids(profile.skills, `${name}.skills`);
@@ -49,7 +67,7 @@ export async function resolveProfile(name, { root = ROOT, requireInstalled = fal
   } else {
     assert.equal(profile.schema_version, 2, `Unsupported profile schema: ${name}`);
     assert(!("pack" in profile) && !("skills" in profile), `Do not mix legacy and v2 fields: ${name}`);
-    packs = ids(profile.packs, `${name}.packs`);
+    ({ packs, subsets } = packSelections(profile.packs, `${name}.packs`));
     personal = ids(profile.personal, `${name}.personal`);
   }
   const selections = new Map();
@@ -57,7 +75,12 @@ export async function resolveProfile(name, { root = ROOT, requireInstalled = fal
     const pack = await loadPack(packName, { root });
     await assertLockMatchesManifest(pack);
     if (requireInstalled) await assertInstallationsSafe(pack);
+    const subset = subsets.get(packName);
+    for (const id of subset ?? []) {
+      assert(pack.declarations.has(id), `Unknown skill in pack ${packName}: ${id}`);
+    }
     for (const [id, declaration] of pack.declarations) {
+      if (subset && !subset.has(id)) continue;
       const lock = pack.lock.skills[id];
       const identity = JSON.stringify({
         type: declaration.type, source: lock.source, commit: lock.commit,

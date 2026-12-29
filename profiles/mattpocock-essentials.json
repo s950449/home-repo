@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "id": "mattpocock-essentials",
+  "description": "Starter subset of Matt Pocock skills: grilling, domain modeling, TDD, debugging, and handoff.",
+  "packs": [
+    {
+      "name": "mattpocock-engineering",
+      "skills": ["codebase-design", "diagnosing-bugs", "domain-modeling", "grill-with-docs", "tdd"]
+    },
+    {
+      "name": "mattpocock-productivity",
+      "skills": ["grill-me", "grilling", "handoff"]
+    }
+  ],
+  "personal": []
+}

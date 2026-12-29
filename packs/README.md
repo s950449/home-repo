@@ -21,8 +21,8 @@ Root npm dependencies pin the installer separately from skill content.
 | `turnstile-spin` | `turnstile-spin` |
 | `web-perf` | `web-perf` |
 | `reverse-engineering` | `reverse-engineer-anything` |
-| `mattpocock-engineering` | `diagnosing-bugs`, `grill-with-docs`, `improve-codebase-architecture`, `prototype`, `setup-matt-pocock-skills`, `tdd`, `to-tickets`, `to-spec`, `triage`, `zoom-out` |
-| `mattpocock-productivity` | `caveman`, `grill-me`, `handoff`, `write-a-skill` |
+| `mattpocock-engineering` | `ask-matt`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `implement`, `implement-spec`, `improve-codebase-architecture`, `pr`, `prototype`, `research`, `retro`, `setup-matt-pocock-skills`, `tdd`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `wizard`, `zoom-out` |
+| `mattpocock-productivity` | `caveman`, `grill-me`, `grilling`, `handoff`, `teach`, `to-questionnaire`, `wait-what`, `write-a-skill`, `writing-for-agents` |
 | `agent-browser` | `agent-browser` |
 | `find-skills` | `find-skills` |
 | `remotion-best-practices` | `remotion-best-practices` |
@@ -52,6 +52,11 @@ installation. In Matt Pocock Skills v1.3.2, use `diagnosing-bugs` for
 `diagnose`, `to-spec` for `to-prd`, and `to-tickets` for `to-issues`.
 `zoom-out`, `caveman`, and `write-a-skill` were removed upstream and remain
 available at their existing `b8be62f` pin.
+
+The two Matt Pocock packs contain every skill published in the v1.3.2 plugin
+manifest, plus those three removed skills. Upstream `misc`, `in-progress`, and
+`deprecated` skills are not included. To deploy only some of them, see
+[selecting individual skills](../profiles/README.md#select-individual-skills-from-a-pack).
 
 ## Declaration versus lock
 

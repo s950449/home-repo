@@ -80,6 +80,42 @@ test("composes multiple packs and personal skills, deduplicating identical pinne
   assert.deepEqual([...result.selections.keys()], ["external", "other", "review"]);
 });
 
+test("selects individual pack skills and rejects invalid subsets", async (t) => {
+  const { root, target, profileFile, profile, options } = await fixture(t);
+  await pack(root, "one");
+  const directory = path.join(root, "packs/one");
+  const other = path.join(directory, ".agents/skills/other");
+  await skill(other, "other");
+  const manifest = JSON.parse(await readFile(path.join(directory, "package.json"), "utf8"));
+  const lock = JSON.parse(await readFile(path.join(directory, "skills-lock.json"), "utf8"));
+  manifest.skills.push(manifest.skills[0].replace(/external$/, "other"));
+  lock.skills.other = {
+    ...lock.skills.external, skillPath: "skills/other/SKILL.md", computedHash: await skillHash(other),
+  };
+  await json(path.join(directory, "package.json"), manifest);
+  await json(path.join(directory, "skills-lock.json"), lock);
+
+  await json(profileFile, { ...profile, packs: ["one"] });
+  await applyActivation(options);
+  await json(profileFile, { ...profile, packs: [{ name: "one", skills: ["other"] }] });
+  assert.deepEqual([...(await resolveProfile("dev", { root })).selections.keys()], ["other", "review"]);
+  await applyActivation(options);
+  assert.deepEqual((await readdir(path.join(target, ".agents/skills"))).sort(), ["other", "review"]);
+
+  for (const [packs, error] of [
+    [[{ name: "one", skills: ["missing"] }], /Unknown skill in pack one: missing/],
+    [[{ name: "one", skills: [] }], /at least one skill/],
+    [[{ name: "one", skills: ["other", "other"] }], /Duplicate ID/],
+    [["one", { name: "one", skills: ["other"] }], /Duplicate ID/],
+    [[{ name: "one" }], /exactly "name" and "skills"/],
+    [[{ name: "../one", skills: ["other"] }], /Invalid ID/],
+    [[null], /Invalid entry/],
+  ]) {
+    await json(profileFile, { ...profile, packs });
+    await assert.rejects(resolveProfile("dev", { root }), error);
+  }
+});
+
 test("rejects conflicting pins, personal/external collisions, and duplicate selections", async (t) => {
   const { root, profileFile, profile } = await fixture(t);
   await pack(root, "one");
