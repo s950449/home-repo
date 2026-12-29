@@ -6,8 +6,9 @@ install or activate anything.
 
 ## Compose a profile
 
-Version 2 profiles select zero or more complete external packs and individual
-personal skills. For example, after creating `skills/personal/code-review/SKILL.md`,
+Version 2 profiles select zero or more external packs, in full or in part, and
+individual personal skills. For example, after creating
+`skills/personal/review-notes/SKILL.md`,
 save this as `profiles/my-backend.json`:
 
 ```json
@@ -16,13 +17,14 @@ save this as `profiles/my-backend.json`:
   "id": "my-backend",
   "description": "Backend development with personal review practices.",
   "packs": ["cloudflare-worker"],
-  "personal": ["code-review"]
+  "personal": ["review-notes"]
 }
 ```
 
 - `id` must match the JSON filename without its extension.
 - `packs` contains directory names from `packs/`; their manifests and native
-  locks remain authoritative. Use small packs to select external capabilities.
+  locks remain authoritative. A plain name selects the whole pack; an object
+  selects [individual skills](#select-individual-skills-from-a-pack).
 - `personal` contains directory names from `skills/personal/`. Each source needs
   `SKILL.md` frontmatter with a matching lowercase kebab-case `name` and a
   nonempty single-line `description`. Maintain source content in American English.
@@ -37,6 +39,41 @@ save this as `profiles/my-backend.json`:
   that `skills` exactly match the single declared `pack`. Do not mix v1 and v2
   fields in one file.
 
+### Select individual skills from a pack
+
+Replace a pack name with an object to deploy only the listed skills:
+
+```json
+"packs": [
+  "cloudflare-worker",
+  { "name": "mattpocock-productivity", "skills": ["grill-me", "grilling"] }
+]
+```
+
+`skills` must be nonempty and contain only IDs declared by that pack. Each pack
+can appear once. Restore still installs the complete pack inside `packs/`; the
+subset controls only what is deployed to the target. Removing an ID and applying
+again removes its unmodified managed copy.
+
+Validation does not detect skills that call other skills. For the Matt Pocock
+packs at v1.3.2, include these companions:
+
+| Skill | Also select |
+| --- | --- |
+| `grill-me` | `grilling` |
+| `grill-with-docs`, `triage` | `grilling`, `domain-modeling` |
+| `improve-codebase-architecture` | `grilling`, `domain-modeling`, `codebase-design` |
+| `tdd` | `codebase-design` |
+| `implement`, `implement-spec` | `tdd`, `codebase-design`, `code-review` |
+| `wayfinder` | `grilling`, `domain-modeling`, `research`, `prototype` |
+| `retro` | `writing-for-agents` |
+
+`grilling` and `writing-for-agents` are in `mattpocock-productivity`; the other
+companions are in `mattpocock-engineering`. `triage`, `to-spec`, `to-tickets`,
+`wayfinder`, `implement-spec`, and `code-review` also expect issue-tracker
+configuration from `setup-matt-pocock-skills`, run once per target repository.
+`ask-matt` routes across the whole collection, so it suits full selections.
+
 The included profiles are:
 
 | Profile | External packs | Personal skills |
@@ -44,6 +81,7 @@ The included profiles are:
 | `global` | None | None; intentionally empty, not a global install |
 | `cloudflare-worker` | `cloudflare-worker` | None |
 | `cloudflare-agent` | `cloudflare-agent` | None |
+| `mattpocock-essentials` | Subsets of `mattpocock-engineering` and `mattpocock-productivity` | None |
 
 Do not combine incompatible Sandbox release lines in a general profile.
 Task-specific workflows do not need to become defaults for every project.
