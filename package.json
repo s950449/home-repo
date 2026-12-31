@@ -18,7 +18,7 @@
     "profiles:remove": "node scripts/profiles.mjs remove"
   },
   "devDependencies": {
-    "skills": "1.10.1"
+    "skills": "1.12.2"
   },
   "overrides": {
     "skills": {
